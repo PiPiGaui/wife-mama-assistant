@@ -16,6 +16,9 @@ node_modules/
 # User config (may contain API keys, personal paths)
 hotkey_config.json
 
+# Claude Code
+.claude/
+
 # IDE
 .vscode/
 .idea/
