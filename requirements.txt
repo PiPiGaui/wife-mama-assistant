@@ -1,0 +1,12 @@
+flask
+pystray
+Pillow
+mss
+opencv-python
+numpy
+keyboard
+pywin32
+sounddevice
+soundfile
+psutil
+wmi

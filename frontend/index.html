@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>老婆助手</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="logo">✨ 老婆助手</div>
+      <div class="subtitle">专属工具箱</div>
+    </header>
+
+    <main>
+
+      <!-- ── VPN 代理 ── -->
+      <div class="card" id="vpn-card">
+        <div class="card-header">
+          <span class="card-icon">🌐</span>
+          <div>
+            <div class="card-title">VPN 代理</div>
+            <div class="card-desc">一键开启/关闭 Clash Verge 系统代理</div>
+          </div>
+          <div class="status-badge" id="vpn-badge">检查中</div>
+        </div>
+        <div class="card-body">
+          <div class="proxy-info" id="vpn-proxy">代理地址：-</div>
+          <div class="btn-group">
+            <button class="btn btn-success" id="vpn-on" onclick="vpnToggle(true)">
+              开启代理
+            </button>
+            <button class="btn btn-danger" id="vpn-off" onclick="vpnToggle(false)">
+              关闭代理
+            </button>
+          </div>
+          <div class="hint">⚠️ 请先确保 Clash Verge 正在运行并选好节点</div>
+        </div>
+      </div>
+
+      <!-- ── 屏幕录制 ── -->
+      <div class="card" id="rec-card">
+        <div class="card-header">
+          <span class="card-icon">🎬</span>
+          <div>
+            <div class="card-title">屏幕录制</div>
+            <div class="card-desc">一键录制屏幕，可选麦克风</div>
+          </div>
+          <div class="status-badge" id="rec-badge">未录制</div>
+        </div>
+        <div class="card-body">
+          <div class="timer" id="rec-timer" style="display:none">
+            <span class="dot recording-dot"></span>
+            录制中 <span id="rec-time">00:00</span>
+          </div>
+          <label class="toggle-row" id="mic-row">
+            <span>🎙️ 开启麦克风</span>
+            <input type="checkbox" id="mic-check" />
+            <span class="slider"></span>
+          </label>
+          <div class="btn-group">
+            <button class="btn btn-success" id="rec-start" onclick="recStart()">
+              开始录制
+            </button>
+            <button class="btn btn-danger" id="rec-stop" onclick="recStop()" disabled>
+              停止录制
+            </button>
+          </div>
+          <div class="file-info" id="rec-file"></div>
+          <button class="btn btn-ghost" id="open-folder" onclick="recOpenFolder()" style="display:none">
+            📂 打开录制文件夹
+          </button>
+        </div>
+      </div>
+
+      <!-- ── 截图快捷键 ── -->
+      <div class="card" id="ss-card">
+        <div class="card-header">
+          <span class="card-icon">📸</span>
+          <div>
+            <div class="card-title">截图快捷键</div>
+            <div class="card-desc">框选区域，自动复制到剪贴板</div>
+          </div>
+          <div class="status-badge" id="hk-badge">加载中</div>
+        </div>
+        <div class="card-body">
+          <div class="hotkey-display" id="hk-display">-</div>
+          <div class="hotkey-edit" id="hk-edit-area" style="display:none">
+            <div class="hint">👇 点击下面的输入框，然后按下快捷键组合</div>
+            <input
+              type="text"
+              id="hk-input"
+              class="hk-input"
+              placeholder="点此后按下快捷键…"
+              readonly
+            />
+            <div class="btn-group">
+              <button class="btn btn-success" onclick="hkSave()">保存</button>
+              <button class="btn btn-ghost" onclick="hkCancel()">取消</button>
+            </div>
+          </div>
+          <div class="btn-group" id="hk-actions">
+            <button class="btn btn-primary" onclick="hkEdit()">修改快捷键</button>
+            <button class="btn btn-ghost" onclick="ssTest()">立即截图测试</button>
+          </div>
+          <div class="hint">截图后直接按 Ctrl+V 粘贴到微信、文件夹等</div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

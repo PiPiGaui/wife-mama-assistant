@@ -1,0 +1,65 @@
+{
+  "clash_exe": "",
+  "ai": {
+    "key": "",
+    "url": "https://api.openai.com/v1/chat/completions",
+    "model": "gpt-4o-mini"
+  },
+  "links": [
+    {
+      "name": "X",
+      "url": "https://x.com",
+      "emoji": "🐦"
+    },
+    {
+      "name": "YouTube",
+      "url": "https://www.youtube.com",
+      "emoji": "▶️"
+    },
+    {
+      "name": "Google",
+      "url": "https://www.google.com",
+      "emoji": "🔍"
+    },
+    {
+      "name": "GitHub",
+      "url": "https://github.com",
+      "emoji": "🐙"
+    },
+    {
+      "name": "Netflix",
+      "url": "https://www.netflix.com",
+      "emoji": "🎬"
+    },
+    {
+      "name": "Instagram",
+      "url": "https://www.instagram.com",
+      "emoji": "📷"
+    },
+    {
+      "name": "Reddit",
+      "url": "https://www.reddit.com",
+      "emoji": "👽"
+    },
+    {
+      "name": "Twitch",
+      "url": "https://www.twitch.tv",
+      "emoji": "🎮"
+    }
+  ],
+  "floating_widget": {
+    "x": 60,
+    "y": 160,
+    "pinned": true,
+    "locked": false,
+    "visible": true,
+    "theme_name": "ocean",
+    "alpha": 1.0,
+    "bg_color": "#0b1220",
+    "panel_color": "#152033",
+    "accent_color": "#39a0ff",
+    "text_color": "#f5f7ff",
+    "subtext_color": "#9fb2d9",
+    "border_color": "#27406a"
+  }
+}

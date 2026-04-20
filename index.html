@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>老婆助手</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <canvas id="bg"></canvas>
+
+  <div class="wrapper">
+    <header class="hdr">
+      <div class="hdr-glow"></div>
+      <div class="hero-copy">
+        <span class="hero-tag">桌面工具台</span>
+        <h1>老婆助手</h1>
+        <p>下载、监控、解压、代理、录屏都放到一屏里</p>
+      </div>
+      <div class="hero-side">
+        <div class="hero-tip">右键空白区域可直接打开压缩包解压</div>
+        <div class="hero-tip">顶部优先放常用信息，不再竖着堆</div>
+      </div>
+    </header>
+
+    <main class="grid">
+      <div class="top-row">
+        <section class="card span-7" id="download-card">
+          <div class="card-shine"></div>
+          <div class="card-hd">
+            <span class="ico">📥</span>
+            <div>
+              <div class="ttl">软件下载</div>
+              <div class="sub">输入软件名，优先查官方地址，再决定直接下载或浏览器打开</div>
+            </div>
+            <div class="badge" id="dl-badge">待搜索</div>
+          </div>
+          <div class="card-bd">
+            <div class="dl-search-row">
+              <input type="text" id="dl-input" class="dl-input" placeholder="例如：微信、QQ、Chrome、VS Code" />
+              <button class="btn purple" id="btn-dl-search">
+                <span id="dl-search-txt">搜索</span>
+              </button>
+            </div>
+            <div id="dl-result-area"></div>
+          </div>
+        </section>
+
+        <section class="card span-5" id="monitor-card">
+          <div class="card-shine"></div>
+          <div class="card-hd">
+            <span class="ico">🖥️</span>
+            <div>
+              <div class="ttl">电脑状态</div>
+              <div class="sub">CPU、内存、GPU、温度与风扇实时状态</div>
+            </div>
+            <div class="badge" id="mon-badge">检测中</div>
+          </div>
+          <div class="card-bd" id="mon-body">
+            <div class="mon-block">
+              <div class="mon-label-row">
+                <span class="mon-name">CPU</span>
+                <span class="mon-meta" id="cpu-meta">-</span>
+                <span class="mon-temp" id="cpu-temp">-</span>
+              </div>
+              <div class="mon-bar-row">
+                <div class="mon-bar"><div class="mon-fill" id="cpu-fill" style="width:0%"></div></div>
+                <span class="mon-pct" id="cpu-pct">-</span>
+              </div>
+            </div>
+
+            <div class="mon-block">
+              <div class="mon-label-row">
+                <span class="mon-name">内存</span>
+                <span class="mon-meta" id="ram-meta">-</span>
+              </div>
+              <div class="mon-bar-row">
+                <div class="mon-bar"><div class="mon-fill" id="ram-fill" style="width:0%"></div></div>
+                <span class="mon-pct" id="ram-pct">-</span>
+              </div>
+            </div>
+
+            <div class="mon-block" id="gpu-block">
+              <div class="mon-label-row">
+                <span class="mon-name">GPU</span>
+                <span class="mon-meta" id="gpu-meta">-</span>
+                <span class="mon-temp" id="gpu-temp">-</span>
+              </div>
+              <div class="mon-bar-row">
+                <div class="mon-bar"><div class="mon-fill" id="gpu-fill" style="width:0%"></div></div>
+                <span class="mon-pct" id="gpu-pct">-</span>
+              </div>
+              <div class="mon-sub" id="gpu-vram"></div>
+            </div>
+
+            <div class="mon-thermal" id="mon-thermal">温度检测中...</div>
+            <div class="mon-lhm-tip" id="mon-lhm-tip" style="display:none">
+              想看更完整的温度和风扇数据，可以运行 <strong>LibreHardwareMonitor.exe</strong>。
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="card span-6" id="archive-card">
+        <div class="card-shine"></div>
+        <div class="card-hd">
+          <span class="ico">🗜️</span>
+          <div>
+            <div class="ttl">压缩包解压</div>
+            <div class="sub">支持 7z / zip / rar / 分卷包，右键空白处也能直接打开</div>
+          </div>
+          <div class="badge" id="archive-badge">待机</div>
+        </div>
+        <div class="card-bd">
+          <div class="archive-summary" id="archive-summary">正在检查 7-Zip 支持...</div>
+          <div class="row">
+            <button class="btn purple" id="btn-archive-pick">选择压缩包并解压</button>
+            <button class="btn ghost" id="btn-archive-open" disabled>打开输出目录</button>
+          </div>
+          <div class="tip">
+            支持多选压缩包，也支持分卷包。选中任意分卷时，会自动定位首卷进行解压。
+          </div>
+          <div class="archive-list" id="archive-list"></div>
+        </div>
+      </section>
+
+      <section class="card span-6" id="vpn-card">
+        <div class="card-shine"></div>
+        <div class="card-hd">
+          <span class="ico">🌐</span>
+          <div>
+            <div class="ttl">VPN 代理</div>
+            <div class="sub">一键切换 Clash Verge 系统代理</div>
+          </div>
+          <div class="badge" id="vpn-badge">检测中</div>
+        </div>
+        <div class="card-bd">
+          <div class="info-row" id="vpn-addr">代理地址：-</div>
+          <div class="row">
+            <button class="btn green" id="btn-vpn-on">开启代理</button>
+            <button class="btn red" id="btn-vpn-off">关闭代理</button>
+          </div>
+          <div class="clash-status-row">
+            <span class="clash-dot" id="clash-dot"></span>
+            <span id="clash-run-label">检测中...</span>
+            <button class="btn ghost btn-sm" id="btn-clash-settings" title="配置 Clash Verge 路径">设置</button>
+          </div>
+          <div id="clash-settings-area" style="display:none" class="clash-settings">
+            <div class="tip">配置后，开启代理时会自动启动 Clash Verge。</div>
+            <div class="clash-exe-row">
+              <input type="text" id="clash-exe-input" class="clash-exe-input" placeholder="Clash Verge.exe 路径" />
+              <button class="btn ghost btn-sm" id="btn-clash-detect">自动检测</button>
+            </div>
+            <button class="btn purple btn-sm" id="btn-clash-save-exe">保存路径</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card span-6" id="record-card">
+        <div class="card-shine"></div>
+        <div class="card-hd">
+          <span class="ico">🎬</span>
+          <div>
+            <div class="ttl">屏幕录制</div>
+            <div class="sub">录制桌面画面，可选麦克风收音</div>
+          </div>
+          <div class="badge" id="rec-badge">未录制</div>
+        </div>
+        <div class="card-bd">
+          <div class="timer" id="rec-timer">
+            <span class="pulse-dot"></span>
+            录制中 <strong id="rec-time">00:00</strong>
+          </div>
+          <label class="sw-row" id="mic-row">
+            <span>麦克风</span>
+            <span class="sw">
+              <input type="checkbox" id="mic-ck" />
+              <span class="track"></span>
+            </span>
+          </label>
+          <div class="row">
+            <button class="btn green" id="btn-rec-start">开始录制</button>
+            <button class="btn red" id="btn-rec-stop" disabled>停止录制</button>
+          </div>
+          <div class="small-info" id="rec-file"></div>
+          <button class="btn ghost" id="btn-folder" style="display:none">打开录制文件夹</button>
+        </div>
+      </section>
+
+      <section class="card span-6" id="hotkey-card">
+        <div class="card-shine"></div>
+        <div class="card-hd">
+          <span class="ico">📸</span>
+          <div>
+            <div class="ttl">截图快捷键</div>
+            <div class="sub">框选区域，截图后直接复制到剪贴板</div>
+          </div>
+          <div class="badge" id="hk-badge">加载中</div>
+        </div>
+        <div class="card-bd">
+          <div class="hk-chip" id="hk-chip">-</div>
+
+          <div id="hk-editor" style="display:none" class="hk-editor">
+            <div class="tip">点击输入框后，按下新的快捷键组合。</div>
+            <input type="text" id="hk-in" class="hk-in" placeholder="点此后按下快捷键" readonly />
+            <div class="row">
+              <button class="btn purple" id="btn-hk-save">保存</button>
+              <button class="btn ghost" id="btn-hk-cancel">取消</button>
+            </div>
+          </div>
+
+          <div class="row" id="hk-btns">
+            <button class="btn purple" id="btn-hk-edit">修改快捷键</button>
+            <button class="btn ghost" id="btn-ss-test">立即截图测试</button>
+          </div>
+          <div class="tip">截图完成后可直接 Ctrl+V 粘贴到微信、聊天框或文档。</div>
+        </div>
+      </section>
+
+      <section class="card span-6" id="links-card">
+        <div class="card-shine"></div>
+        <div class="card-hd">
+          <span class="ico">🔗</span>
+          <div>
+            <div class="ttl">快捷链接</div>
+            <div class="sub">常用网站入口，支持自己添加和删除</div>
+          </div>
+          <button class="btn ghost btn-sm" id="btn-link-add-toggle">添加</button>
+        </div>
+        <div class="card-bd">
+          <div class="links-grid" id="links-grid"></div>
+          <div id="link-add-form" style="display:none" class="link-form">
+            <div class="link-form-fields">
+              <input type="text" id="lf-emoji" class="lf-emoji" placeholder="🔗" maxlength="4" />
+              <input type="text" id="lf-name" class="lf-name" placeholder="名称" />
+              <input type="text" id="lf-url" class="lf-url" placeholder="https://..." />
+            </div>
+            <div class="row">
+              <button class="btn purple btn-sm" id="btn-link-confirm">保存链接</button>
+              <button class="btn ghost btn-sm" id="btn-link-form-cancel">取消</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-mask" id="dl-modal" style="display:none">
+    <div class="modal">
+      <div class="modal-hd">
+        <span class="modal-title" id="dl-modal-title">软件下载</span>
+        <button class="modal-close" id="dl-modal-close">×</button>
+      </div>
+      <div class="modal-bd">
+        <div id="dl-phase-confirm">
+          <div class="dl-meta" id="dl-meta"></div>
+          <div class="dl-url-row">
+            <span class="dl-label">下载地址</span>
+            <a class="dl-link" id="dl-url-text" href="#" target="_blank">-</a>
+          </div>
+          <div class="row" id="dl-action-row">
+            <button class="btn green" id="btn-dl-direct" style="display:none">直接下载</button>
+            <button class="btn purple" id="btn-dl-browser">浏览器打开</button>
+          </div>
+        </div>
+
+        <div id="dl-phase-progress" style="display:none">
+          <div class="dl-filename" id="dl-filename"></div>
+          <div class="progress-wrap">
+            <div class="progress-bar">
+              <div class="progress-fill" id="dl-fill"></div>
+            </div>
+            <span class="progress-pct" id="dl-pct">0%</span>
+          </div>
+          <div class="dl-size-info" id="dl-size"></div>
+        </div>
+
+        <div id="dl-phase-done" style="display:none">
+          <div class="dl-done-icon">✓</div>
+          <div class="dl-done-msg">下载完成，是否现在打开安装包？</div>
+          <div class="dl-done-path" id="dl-done-path"></div>
+          <div class="row modal-actions-center">
+            <button class="btn green" id="btn-dl-install">立即打开</button>
+            <button class="btn ghost" id="btn-dl-later">稍后再说</button>
+          </div>
+        </div>
+
+        <div id="dl-phase-error" style="display:none">
+          <div class="dl-error-icon">✕</div>
+          <div class="dl-error-msg" id="dl-error-msg" style="white-space:pre-line">下载失败</div>
+          <div class="row modal-actions-center">
+            <button class="btn purple" id="btn-dl-retry-browser">改为浏览器打开</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="context-menu" id="app-context-menu" style="display:none">
+    <button class="context-item" id="ctx-open-archive">打开压缩包并解压</button>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
